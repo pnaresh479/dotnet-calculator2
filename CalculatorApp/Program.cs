@@ -26,6 +26,9 @@ namespace CalculatorApp
             };
 
             Console.WriteLine($"Result: {result}");
+            // Wait for 10 seconds before closing
+            Console.WriteLine("\nClosing in 10 seconds...");
+            Thread.Sleep(10000);
         }
     }
 }

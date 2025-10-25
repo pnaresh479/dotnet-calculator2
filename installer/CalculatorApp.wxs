@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+    <Media Id="1" Cabinet="product.cab" EmbedCab="yes"/>
+  </Fragment>
 
   <Package Name="CalculatorApp"
            Manufacturer="Naresh"
@@ -32,29 +35,193 @@
 
     <!-- Main Application Executable -->
     <Component Id="CalculatorAppExe" Guid="1d42a7f5-c0ed-41be-b82c-9549f68332fb" Directory="INSTALLFOLDER">
-      <File Id="CalculatorExe" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.exe" KeyPath="yes" />
-      <File Id="Calculatordll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.dll" />
-      <File Id="Calculatorruntimeconfigjson" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.runtimeconfig.json" />
-      <File Id="hostpolicydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/hostpolicy.dll" />
-      <File Id="CalculatorAppdepsjson" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.deps.json" />
-      <File Id="clretwrcdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clretwrc.dll" />
-      <File Id="clrgcdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clrgc.dll" />
-      <File Id="clrjitdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clrjit.dll" />
-      <File Id="coreclrdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/coreclr.dll" />
-      <File Id="createdumpexe" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/createdump.exe" />
-      <File Id="MicrosoftCSharpdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.CSharp.dll" />
-      <File Id="MicrosoftDiaSymReaderNativeamd64dll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.DiaSymReader.Native.amd64.dll" />
-      <File Id="MicrosoftVisualBasicCoredll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.VisualBasic.Core.dll" />
-      <File Id="MicrosoftVisualBasicdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.VisualBasic.dll" />
-      <File Id="MicrosoftWin32Primitivesdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.Win32.Primitives.dll" />
-      <File Id="MicrosoftWin32Registrydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.Win32.Registry.dll" />
-      <File Id="mscordaccoredll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/mscordaccore.dll" />
-      <File Id="mscordaccore_amd64_amd64_80212547513dll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/mscordaccore_amd64_amd64_8.0.2125.47513.dll" />
-      <File Id="mscordbidll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/mscordbi.dll" />
-      <File Id="mscorlibdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/mscorlib.dll" />
-      <File Id="mscorrcdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/mscorrc.dll" />
-      <File Id="msquicdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/msquic.dll" />
-      <File Id="netstandarddll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/netstandard.dll" />
+      <File Id="File_CalculatorApp_deps_json" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/CalculatorApp.deps.json"/> 
+      <File Id="File_CalculatorApp_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/CalculatorApp.dll"/> 
+      <File Id="File_CalculatorApp_exe" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/CalculatorApp.exe"/> 
+      <File Id="File_CalculatorApp_pdb" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/CalculatorApp.pdb"/> 
+      <File Id="File_CalculatorApp_runtimeconfig_json" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/CalculatorApp.runtimeconfig.json"/> 
+      <File Id="File_clretwrc_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/clretwrc.dll"/> 
+      <File Id="File_clrgc_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/clrgc.dll"/> 
+      <File Id="File_clrjit_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/clrjit.dll"/> 
+      <File Id="File_coreclr_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/coreclr.dll"/> 
+      <File Id="File_createdump_exe" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/createdump.exe"/> 
+      <File Id="File_hostfxr_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/hostfxr.dll"/> 
+      <File Id="File_hostpolicy_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/hostpolicy.dll"/> 
+      <File Id="File_Microsoft_CSharp_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/Microsoft.CSharp.dll"/> 
+      <File Id="File_Microsoft_DiaSymReader_Native_amd64_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/Microsoft.DiaSymReader.Native.amd64.dll"/> 
+      <File Id="File_Microsoft_VisualBasic_Core_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/Microsoft.VisualBasic.Core.dll"/> 
+      <File Id="File_Microsoft_VisualBasic_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/Microsoft.VisualBasic.dll"/> 
+      <File Id="File_Microsoft_Win32_Primitives_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/Microsoft.Win32.Primitives.dll"/> 
+      <File Id="File_Microsoft_Win32_Registry_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/Microsoft.Win32.Registry.dll"/> 
+      <File Id="File_mscordaccore_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/mscordaccore.dll"/> 
+      <File Id="File_mscordaccore_amd64_amd64_8_0_2125_47513_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/mscordaccore_amd64_amd64_8.0.2125.47513.dll"/> 
+      <File Id="File_mscordbi_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/mscordbi.dll"/> 
+      <File Id="File_mscorlib_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/mscorlib.dll"/> 
+      <File Id="File_mscorrc_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/mscorrc.dll"/> 
+      <File Id="File_msquic_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/msquic.dll"/> 
+      <File Id="File_netstandard_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/netstandard.dll"/> 
+      <File Id="File_System_AppContext_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.AppContext.dll"/> 
+      <File Id="File_System_Buffers_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Buffers.dll"/> 
+      <File Id="File_System_Collections_Concurrent_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Collections.Concurrent.dll"/> 
+      <File Id="File_System_Collections_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Collections.dll"/> 
+      <File Id="File_System_Collections_Immutable_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Collections.Immutable.dll"/> 
+      <File Id="File_System_Collections_NonGeneric_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Collections.NonGeneric.dll"/> 
+      <File Id="File_System_Collections_Specialized_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Collections.Specialized.dll"/> 
+      <File Id="File_System_ComponentModel_Annotations_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.ComponentModel.Annotations.dll"/> 
+      <File Id="File_System_ComponentModel_DataAnnotations_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.ComponentModel.DataAnnotations.dll"/> 
+      <File Id="File_System_ComponentModel_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.ComponentModel.dll"/> 
+      <File Id="File_System_ComponentModel_EventBasedAsync_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.ComponentModel.EventBasedAsync.dll"/> 
+      <File Id="File_System_ComponentModel_Primitives_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.ComponentModel.Primitives.dll"/> 
+      <File Id="File_System_ComponentModel_TypeConverter_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.ComponentModel.TypeConverter.dll"/> 
+      <File Id="File_System_Configuration_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Configuration.dll"/> 
+      <File Id="File_System_Console_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Console.dll"/> 
+      <File Id="File_System_Core_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Core.dll"/> 
+      <File Id="File_System_Data_Common_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Data.Common.dll"/> 
+      <File Id="File_System_Data_DataSetExtensions_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Data.DataSetExtensions.dll"/> 
+      <File Id="File_System_Data_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Data.dll"/> 
+      <File Id="File_System_Diagnostics_Contracts_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Diagnostics.Contracts.dll"/> 
+      <File Id="File_System_Diagnostics_Debug_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Diagnostics.Debug.dll"/> 
+      <File Id="File_System_Diagnostics_DiagnosticSource_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Diagnostics.DiagnosticSource.dll"/> 
+      <File Id="File_System_Diagnostics_FileVersionInfo_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Diagnostics.FileVersionInfo.dll"/> 
+      <File Id="File_System_Diagnostics_Process_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Diagnostics.Process.dll"/> 
+      <File Id="File_System_Diagnostics_StackTrace_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Diagnostics.StackTrace.dll"/> 
+      <File Id="File_System_Diagnostics_TextWriterTraceListener_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Diagnostics.TextWriterTraceListener.dll"/> 
+      <File Id="File_System_Diagnostics_Tools_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Diagnostics.Tools.dll"/> 
+      <File Id="File_System_Diagnostics_TraceSource_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Diagnostics.TraceSource.dll"/> 
+      <File Id="File_System_Diagnostics_Tracing_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Diagnostics.Tracing.dll"/> 
+      <File Id="File_System_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.dll"/> 
+      <File Id="File_System_Drawing_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Drawing.dll"/> 
+      <File Id="File_System_Drawing_Primitives_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Drawing.Primitives.dll"/> 
+      <File Id="File_System_Dynamic_Runtime_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Dynamic.Runtime.dll"/> 
+      <File Id="File_System_Formats_Asn1_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Formats.Asn1.dll"/> 
+      <File Id="File_System_Formats_Tar_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Formats.Tar.dll"/> 
+      <File Id="File_System_Globalization_Calendars_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Globalization.Calendars.dll"/> 
+      <File Id="File_System_Globalization_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Globalization.dll"/> 
+      <File Id="File_System_Globalization_Extensions_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Globalization.Extensions.dll"/> 
+      <File Id="File_System_IO_Compression_Brotli_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.Compression.Brotli.dll"/> 
+      <File Id="File_System_IO_Compression_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.Compression.dll"/> 
+      <File Id="File_System_IO_Compression_FileSystem_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.Compression.FileSystem.dll"/> 
+      <File Id="File_System_IO_Compression_Native_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.Compression.Native.dll"/> 
+      <File Id="File_System_IO_Compression_ZipFile_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.Compression.ZipFile.dll"/> 
+      <File Id="File_System_IO_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.dll"/> 
+      <File Id="File_System_IO_FileSystem_AccessControl_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.FileSystem.AccessControl.dll"/> 
+      <File Id="File_System_IO_FileSystem_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.FileSystem.dll"/> 
+      <File Id="File_System_IO_FileSystem_DriveInfo_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.FileSystem.DriveInfo.dll"/> 
+      <File Id="File_System_IO_FileSystem_Primitives_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.FileSystem.Primitives.dll"/> 
+      <File Id="File_System_IO_FileSystem_Watcher_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.FileSystem.Watcher.dll"/> 
+      <File Id="File_System_IO_IsolatedStorage_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.IsolatedStorage.dll"/> 
+      <File Id="File_System_IO_MemoryMappedFiles_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.MemoryMappedFiles.dll"/> 
+      <File Id="File_System_IO_Pipes_AccessControl_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.Pipes.AccessControl.dll"/> 
+      <File Id="File_System_IO_Pipes_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.Pipes.dll" /> 
+      <File Id="File_System_IO_UnmanagedMemoryStream_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.IO.UnmanagedMemoryStream.dll"/> 
+      <File Id="File_System_Linq_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Linq.dll"/> 
+      <File Id="File_System_Linq_Expressions_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Linq.Expressions.dll"/> 
+      <File Id="File_System_Linq_Parallel_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Linq.Parallel.dll"/> 
+      <File Id="File_System_Linq_Queryable_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Linq.Queryable.dll"/> 
+      <File Id="File_System_Memory_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Memory.dll"/> 
+      <File Id="File_System_Net_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.dll"/> 
+      <File Id="File_System_Net_Http_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.Http.dll"/> 
+      <File Id="File_System_Net_Http_Json_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.Http.Json.dll"/> 
+      <File Id="File_System_Net_HttpListener_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.HttpListener.dll"/> 
+      <File Id="File_System_Net_Mail_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.Mail.dll"/> 
+      <File Id="File_System_Net_NameResolution_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.NameResolution.dll"/> 
+      <File Id="File_System_Net_NetworkInformation_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.NetworkInformation.dll"/> 
+      <File Id="File_System_Net_Ping_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.Ping.dll"/> 
+      <File Id="File_System_Net_Primitives_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.Primitives.dll"/> 
+      <File Id="File_System_Net_Quic_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.Quic.dll"/> 
+      <File Id="File_System_Net_Requests_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.Requests.dll"/> 
+      <File Id="File_System_Net_Security_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.Security.dll"/> 
+      <File Id="File_System_Net_ServicePoint_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.ServicePoint.dll"/> 
+      <File Id="File_System_Net_Sockets_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.Sockets.dll"/> 
+      <File Id="File_System_Net_WebClient_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.WebClient.dll"/> 
+      <File Id="File_System_Net_WebHeaderCollection_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.WebHeaderCollection.dll"/> 
+      <File Id="File_System_Net_WebProxy_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.WebProxy.dll"/> 
+      <File Id="File_System_Net_WebSockets_Client_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.WebSockets.Client.dll"/> 
+      <File Id="File_System_Net_WebSockets_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Net.WebSockets.dll"/> 
+      <File Id="File_System_Numerics_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Numerics.dll"/> 
+      <File Id="File_System_Numerics_Vectors_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Numerics.Vectors.dll"/> 
+      <File Id="File_System_ObjectModel_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.ObjectModel.dll"/> 
+      <File Id="File_System_Private_CoreLib_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Private.CoreLib.dll"/> 
+      <File Id="File_System_Private_DataContractSerialization_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Private.DataContractSerialization.dll"/> 
+      <File Id="File_System_Private_Uri_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Private.Uri.dll"/> 
+      <File Id="File_System_Private_Xml_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Private.Xml.dll"/> 
+      <File Id="File_System_Private_Xml_Linq_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Private.Xml.Linq.dll"/> 
+      <File Id="File_System_Reflection_DispatchProxy_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Reflection.DispatchProxy.dll"/> 
+      <File Id="File_System_Reflection_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Reflection.dll"/> 
+      <File Id="File_System_Reflection_Emit_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Reflection.Emit.dll"/> 
+      <File Id="File_System_Reflection_Emit_ILGeneration_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Reflection.Emit.ILGeneration.dll"/> 
+      <File Id="File_System_Reflection_Emit_Lightweight_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Reflection.Emit.Lightweight.dll"/> 
+      <File Id="File_System_Reflection_Extensions_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Reflection.Extensions.dll"/> 
+      <File Id="File_System_Reflection_Metadata_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Reflection.Metadata.dll"/> 
+      <File Id="File_System_Reflection_Primitives_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Reflection.Primitives.dll"/> 
+      <File Id="File_System_Reflection_TypeExtensions_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Reflection.TypeExtensions.dll"/> 
+      <File Id="File_System_Resources_Reader_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Resources.Reader.dll"/> 
+      <File Id="File_System_Resources_ResourceManager_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Resources.ResourceManager.dll"/> 
+      <File Id="File_System_Resources_Writer_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Resources.Writer.dll"/> 
+      <File Id="File_System_Runtime_CompilerServices_Unsafe_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.CompilerServices.Unsafe.dll"/> 
+      <File Id="File_System_Runtime_CompilerServices_VisualC_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.CompilerServices.VisualC.dll"/> 
+      <File Id="File_System_Runtime_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.dll"/> 
+      <File Id="File_System_Runtime_Extensions_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.Extensions.dll"/> 
+      <File Id="File_System_Runtime_Handles_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.Handles.dll"/> 
+      <File Id="File_System_Runtime_InteropServices_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.InteropServices.dll"/> 
+      <File Id="File_System_Runtime_InteropServices_JavaScript_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.InteropServices.JavaScript.dll"/> 
+      <File Id="File_System_Runtime_InteropServices_RuntimeInformation_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.InteropServices.RuntimeInformation.dll"/> 
+      <File Id="File_System_Runtime_Intrinsics_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.Intrinsics.dll"/> 
+      <File Id="File_System_Runtime_Loader_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.Loader.dll"/> 
+      <File Id="File_System_Runtime_Numerics_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.Numerics.dll"/> 
+      <File Id="File_System_Runtime_Serialization_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.Serialization.dll"/> 
+      <File Id="File_System_Runtime_Serialization_Formatters_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.Serialization.Formatters.dll"/> 
+      <File Id="File_System_Runtime_Serialization_Json_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.Serialization.Json.dll"/> 
+      <File Id="File_System_Runtime_Serialization_Primitives_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.Serialization.Primitives.dll"/> 
+      <File Id="File_System_Runtime_Serialization_Xml_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Runtime.Serialization.Xml.dll"/> 
+      <File Id="File_System_Security_AccessControl_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.AccessControl.dll"/> 
+      <File Id="File_System_Security_Claims_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Claims.dll"/> 
+      <File Id="File_System_Security_Cryptography_Algorithms_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Cryptography.Algorithms.dll"/> 
+      <File Id="File_System_Security_Cryptography_Cng_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Cryptography.Cng.dll"/> 
+      <File Id="File_System_Security_Cryptography_Csp_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Cryptography.Csp.dll"/> 
+      <File Id="File_System_Security_Cryptography_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Cryptography.dll"/> 
+      <File Id="File_System_Security_Cryptography_Encoding_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Cryptography.Encoding.dll"/> 
+      <File Id="File_System_Security_Cryptography_OpenSsl_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Cryptography.OpenSsl.dll"/> 
+      <File Id="File_System_Security_Cryptography_Primitives_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Cryptography.Primitives.dll"/> 
+      <File Id="File_System_Security_Cryptography_X509Certificates_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Cryptography.X509Certificates.dll"/> 
+      <File Id="File_System_Security_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.dll"/> 
+      <File Id="File_System_Security_Principal_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Principal.dll"/> 
+      <File Id="File_System_Security_Principal_Windows_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.Principal.Windows.dll"/> 
+      <File Id="File_System_Security_SecureString_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Security.SecureString.dll"/> 
+      <File Id="File_System_ServiceModel_Web_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.ServiceModel.Web.dll"/> 
+      <File Id="File_System_ServiceProcess_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.ServiceProcess.dll"/> 
+      <File Id="File_System_Text_Encoding_CodePages_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Text.Encoding.CodePages.dll"/> 
+      <File Id="File_System_Text_Encoding_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Text.Encoding.dll"/> 
+      <File Id="File_System_Text_Encoding_Extensions_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Text.Encoding.Extensions.dll"/> 
+      <File Id="File_System_Text_Encodings_Web_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Text.Encodings.Web.dll"/> 
+      <File Id="File_System_Text_Json_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Text.Json.dll"/> 
+      <File Id="File_System_Text_RegularExpressions_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Text.RegularExpressions.dll"/> 
+      <File Id="File_System_Threading_Channels_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Threading.Channels.dll"/> 
+      <File Id="File_System_Threading_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Threading.dll"/> 
+      <File Id="File_System_Threading_Overlapped_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Threading.Overlapped.dll"/> 
+      <File Id="File_System_Threading_Tasks_Dataflow_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Threading.Tasks.Dataflow.dll"/> 
+      <File Id="File_System_Threading_Tasks_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Threading.Tasks.dll"/> 
+      <File Id="File_System_Threading_Tasks_Extensions_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Threading.Tasks.Extensions.dll"/> 
+      <File Id="File_System_Threading_Tasks_Parallel_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Threading.Tasks.Parallel.dll"/> 
+      <File Id="File_System_Threading_Thread_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Threading.Thread.dll"/> 
+      <File Id="File_System_Threading_ThreadPool_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Threading.ThreadPool.dll"/> 
+      <File Id="File_System_Threading_Timer_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Threading.Timer.dll"/> 
+      <File Id="File_System_Transactions_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Transactions.dll"/> 
+      <File Id="File_System_Transactions_Local_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Transactions.Local.dll"/> 
+      <File Id="File_System_ValueTuple_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.ValueTuple.dll"/> 
+      <File Id="File_System_Web_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Web.dll"/> 
+      <File Id="File_System_Web_HttpUtility_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Web.HttpUtility.dll"/> 
+      <File Id="File_System_Windows_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Windows.dll"/> 
+      <File Id="File_System_Xml_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Xml.dll"/> 
+      <File Id="File_System_Xml_Linq_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Xml.Linq.dll"/> 
+      <File Id="File_System_Xml_ReaderWriter_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Xml.ReaderWriter.dll"/> 
+      <File Id="File_System_Xml_Serialization_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Xml.Serialization.dll"/> 
+      <File Id="File_System_Xml_XDocument_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Xml.XDocument.dll"/> 
+      <File Id="File_System_Xml_XmlDocument_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Xml.XmlDocument.dll"/> 
+      <File Id="File_System_Xml_XmlSerializer_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Xml.XmlSerializer.dll"/> 
+      <File Id="File_System_Xml_XPath_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Xml.XPath.dll"/> 
+      <File Id="File_System_Xml_XPath_XDocument_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/System.Xml.XPath.XDocument.dll"/> 
+      <File Id="File_WindowsBase_dll" Source="..\CalculatorApp\bin\Release\net8.0\win-x64\publish/WindowsBase.dll"/> 
     </Component>
 <!-- 
     <Component Id="CalculatorAppFiles" Guid="1d42a7f5-c0ed-41be-b82c-9549f68332fb" Directory="INSTALLFOLDER">
