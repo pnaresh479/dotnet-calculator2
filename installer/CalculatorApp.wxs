@@ -36,6 +36,25 @@
       <File Id="Calculatordll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.dll" />
       <File Id="Calculatorruntimeconfigjson" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.runtimeconfig.json" />
       <File Id="hostpolicydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/hostpolicy.dll" />
+      <File Id="hostpolicydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.deps.json" />
+      <File Id="hostpolicydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clretwrc.dll" />
+      <File Id="hostpolicydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clrgc.dll" />
+      <File Id="clrjitdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clrjit.dll" />
+      <File Id="coreclrdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/coreclr.dll" />
+      <File Id="createdumpexe" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/createdump.exe" />
+      <File Id="MicrosoftCSharpdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.CSharp.dll" />
+      <File Id="MicrosoftDiaSymReaderNativeamd64dll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.DiaSymReader.Native.amd64.dll" />
+      <File Id="MicrosoftVisualBasicCoredll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.VisualBasic.Core.dll" />
+      <File Id="MicrosoftVisualBasicdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.VisualBasic.dll" />
+      <File Id="MicrosoftWin32Primitivesdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.Win32.Primitives.dll" />
+      <File Id="MicrosoftWin32Registrydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/Microsoft.Win32.Registry.dll" />
+      <File Id="mscordaccoredll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/mscordaccore.dll" />
+      <File Id="mscordaccore_amd64_amd64_80212547513dll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/mscordaccore_amd64_amd64_8.0.2125.47513.dll" />
+      <File Id="mscordbidll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/mscordbi.dll" />
+      <File Id="mscorlibdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/mscorlib.dll" />
+      <File Id="mscorrcdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/mscorrc.dll" />
+      <File Id="msquicdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/msquic.dll" />
+      <File Id="netstandarddll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/netstandard.dll" />
     </Component>
 <!-- 
     <Component Id="CalculatorAppFiles" Guid="1d42a7f5-c0ed-41be-b82c-9549f68332fb" Directory="INSTALLFOLDER">
