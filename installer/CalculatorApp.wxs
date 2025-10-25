@@ -36,9 +36,9 @@
       <File Id="Calculatordll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.dll" />
       <File Id="Calculatorruntimeconfigjson" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.runtimeconfig.json" />
       <File Id="hostpolicydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/hostpolicy.dll" />
-      <File Id="hostpolicydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.deps.json" />
-      <File Id="hostpolicydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clretwrc.dll" />
-      <File Id="hostpolicydll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clrgc.dll" />
+      <File Id="CalculatorAppdepsjson" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/CalculatorApp.deps.json" />
+      <File Id="clretwrcdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clretwrc.dll" />
+      <File Id="clrgcdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clrgc.dll" />
       <File Id="clrjitdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/clrjit.dll" />
       <File Id="coreclrdll" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/coreclr.dll" />
       <File Id="createdumpexe" Source="../CalculatorApp/bin/Release/net8.0/win-x64/publish/createdump.exe" />
