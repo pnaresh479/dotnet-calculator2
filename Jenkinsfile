@@ -19,7 +19,7 @@ pipeline {
     stages {
         stage('Checkout Code') {
             steps {
-                echo '📦 Checking out code from GitHub...'
+                echo 'Checking out code from GitHub...'
                 git branch: 'main', url: 'https://github.com/pnaresh479/dotnet-calculator2.git'
             }
         }
@@ -35,7 +35,7 @@ pipeline {
 
         stage('Build Application') {
             steps {
-                echo '🏗️ Building the .NET project...'
+                echo 'Building the .NET project...'
                 dir("${APP_PATH}") {
                     bat "dotnet build --configuration ${BUILD_CONFIG}"
                 }
@@ -44,68 +44,12 @@ pipeline {
 
         stage('Publish Application') {
             steps {
-                echo '🚀 Publishing application for installer...'
+                echo 'Publishing application for installer...'
                 dir("${APP_PATH}") {
                     bat "dotnet publish -c ${BUILD_CONFIG} -r win-x64 --self-contained true"
                 }
             }
         }
-
-        // stage('SonarQube Analysis') {
-        //     steps {
-        //         echo '🔍 Running SonarCloud analysis...'
-                
-        //         // 👇 Bind your actual Jenkins credential ID here
-        //         withCredentials([string(credentialsId: 'sonarcloud-token-jenkins', variable: 'SONAR_TOKEN')]) {
-        //             withSonarQubeEnv("${SONARQUBE_SERVER}") {
-        //                 dir("${APP_PATH}") {
-        //                     withEnv(["PATH=${env.PATH};${env.DOTNET};C:/Users/admin/.dotnet/tools"]) {
-        //                         bat 'dotnet sonarscanner begin /k:"${PROJECT_KEY}" /o:"${ORGANIZATION}" /d:sonar.host.url=https://sonarcloud.io /d:sonar.login=${SONAR_TOKEN}'
-        //                         bat "dotnet build --configuration ${BUILD_CONFIG}"
-        //                         bat "dotnet sonarscanner end /d:sonar.login=${SONAR_TOKEN}"
-        //                     }
-        //                 }
-        //             }
-        //         }
-        //     }
-        // }
-
-    //     stage('SonarQube Analysis') {
-    //     steps {
-    //         echo '🔍 Starting SonarCloud analysis...'
-    //         echo 'applicaiton path is : ' + "${APP_PATH}"
-
-    //         // Bind SonarCloud token securely
-    //         withCredentials([string(credentialsId: 'sonarcloud-token', variable: 'SONAR_TOKEN')]) {
-    //             // Set SonarQube environment (if configured in Jenkins)
-    //             echo 'Setting SonarQube environment...'
-    //             withSonarQubeEnv("${SONARQUBE_SERVER}") {
-    //                 // Navigate to your application directory
-    //                 echo 'inside sonarcube environment section...'
-    //                 dir("${APP_PATH}") {
-    //                     echo 'inside the application directory...'
-    //                     // Extend PATH to include dotnet tools (adjust if needed)
-    //                     withEnv(["PATH=${env.PATH};C:\\Users\\${env.USERNAME}\\.dotnet\\tools"]) {
-
-    //                         // 🔧 Diagnostic: Check dotnet and sonarscanner availability
-    //                         bat 'where dotnet'
-    //                         bat 'dotnet --info'
-    //                         bat 'dotnet tool list -g'
-
-    //                         // 🔍 Begin SonarCloud analysis
-    //                         bat "dotnet sonarscanner begin /k:\"${PROJECT_KEY}\" /o:\"${ORGANIZATION}\" /d:sonar.host.url=https://sonarcloud.io /d:sonar.login=${SONAR_TOKEN}"
-
-    //                         // 🛠 Build the project
-    //                         bat "dotnet build --configuration ${BUILD_CONFIG}"
-
-    //                         // ✅ End SonarCloud analysis
-    //                         bat "dotnet sonarscanner end /d:sonar.login=${SONAR_TOKEN}"
-    //                     }
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
 
         stage('SonarQube Analysis') {
             steps {
@@ -117,7 +61,7 @@ pipeline {
                     withSonarQubeEnv("${SONARQUBE_SERVER}") {
                         dir("${APP_PATH}") {
                             withEnv(["PATH=${env.PATH};${env.JAVAHOME}"]) {
-                                echo '🛠️ Preparing to run SonarCloud analysis...'
+                                echo 'Preparing to run SonarCloud analysis...'
                                 // Ensure local tool manifest is used
                                 bat 'dotnet tool restore'
 
@@ -142,11 +86,11 @@ pipeline {
 
         stage('Build Installer (WiX)') {
             steps {
-                echo '📦 Building installer using WiX...'
+                echo 'Building installer using WiX...'
                 dir("${INSTALLER_PATH}") {
                     withEnv(["PATH=${env.PATH};${env.WIX_PATH}"]) {
                         bat """
-                            wix build CalculatorApp.wxs -o CalculatorApp.msi
+                            wix build CalculatorApp.wxs -o CalculatorApp.msi 
                         """
                     }
                 }
@@ -156,7 +100,7 @@ pipeline {
         stage('sign Installer') {
             steps {
                 withCredentials([string(credentialsId: 'codesign-password', variable: 'CODE_SIGN_PASSWORD')]) {
-                    echo '🔏 Signing the installer...'
+                    echo 'Signing the installer...'
                     dir("${INSTALLER_PATH}") {
                         withEnv(["PATH=${env.PATH};${env.SIGN_TOOL_PATH}"]) {
                             // Replace with your actual signing command and parameters
@@ -171,7 +115,7 @@ pipeline {
 
         stage('codesign verification') {
             steps {
-                echo '🔍 Verifying the code signature...'
+                echo 'Verifying the code signature...'
                 dir("${INSTALLER_PATH}") {
                     withEnv(["PATH=${env.PATH};${env.SIGN_TOOL_PATH}"]) {
                         bat """
@@ -184,7 +128,7 @@ pipeline {
 
         stage('Archive Artifacts') {
             steps {
-                echo '🗄️ Archiving installer output...'
+                echo 'Archiving installer output...'
                 dir("${INSTALLER_PATH}") {
                     archiveArtifacts artifacts: 'CalculatorApp.msi', fingerprint: true
                 }
@@ -194,10 +138,10 @@ pipeline {
 
     post {
         success {
-            echo '✅ Pipeline completed successfully!'
+            echo 'Pipeline completed successfully!'
         }
         failure {
-            echo '❌ Pipeline failed!'
+            echo 'Pipeline failed!'
         }
     }
 }
